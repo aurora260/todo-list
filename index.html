@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f3ec" />
+    <title>Today — Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1>Today</h1>
+        </div>
+        <div class="progress-ring" aria-label="Task completion" id="progressRing">
+          <span id="progressText">0%</span>
+        </div>
+      </header>
+
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Add a task</label>
+        <input
+          id="taskInput"
+          name="task"
+          type="text"
+          maxlength="120"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="Add task">
+          <span aria-hidden="true">+</span>
+        </button>
+      </form>
+
+      <section class="tasks-section" aria-labelledby="tasksHeading">
+        <div class="section-heading">
+          <h2 id="tasksHeading">My tasks</h2>
+          <span id="taskCount">0 tasks</span>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="active">Active</button>
+          <button class="filter" type="button" data-filter="completed">Completed</button>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">✓</div>
+          <h3>Nothing here yet</h3>
+          <p>Add a task and take the first step.</p>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span id="activeCount">0 left</span>
+        <button type="button" id="clearCompleted">Clear completed</button>
+      </footer>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-item">
+        <button class="check-button" type="button" aria-label="Mark task complete">
+          <span aria-hidden="true">✓</span>
+        </button>
+        <span class="task-title"></span>
+        <button class="delete-button" type="button" aria-label="Delete task">
+          <span aria-hidden="true">×</span>
+        </button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
